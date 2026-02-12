@@ -33,25 +33,25 @@
 	
 	<script>
 	    $(document).ready(function(){
-			$("button").click(function(){
-			   var t = Number($('#temp').val());//celsius
-			   var u = $('#unit').val();
-			   
+
 function validateT(t)
 {
 	            if(isNaN(t)){
 					msg = "Please verify whether the temperature value is correct!!!";
 					alert(msg);
-					return;
+					return false;
 			   }
 			   if(!(t >= -100 && t <= 100)){
 					msg = "Tempurature entered (in Celsius) must be between 0 and 100 C'";
 					alert(msg);
-					return;
+					return false;
 			   }
+			   return true;
 }
 			   
-			   var t1;
+function TempeConversion (t,u)
+{
+	           var t1;
 			   var u1;
 			   
 			   if(u == "F"){
@@ -64,8 +64,23 @@ function validateT(t)
 					t1 = t * (4/5);
                     u1 = "Réaumur";
 			   }
+			   return{
+				val: t1,
+                unit: u1
+			};
+
+}
+
+			$("button").click(function(){
+			   var t = Number($('#temp').val());//celsius
+			   var u = $('#unit').val();
 			   
-			   alert("Temperature is "+t1+" in "+u1);
+			   if(validateT(t) == false){
+                    return;
+			   }
+			   var tc = TempeConversion(t,u);
+			   
+			   alert("Temperature is " + tc.val + " in " + tc.unit);
 			});
 		});
 	</script>
